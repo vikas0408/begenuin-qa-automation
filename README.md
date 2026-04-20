@@ -1,3 +1,4 @@
+# begenuin-qa-automation
 # BeGenuin Multi-Brand QA Automation
 
 End-to-end QA framework covering **manual test cases**, **web automation (Playwright + TypeScript)**, **API tests (Playwright `request` + Postman/Newman)**, and **mobile automation (Maestro)** for three brands: **BeGenuin**, **TED Shorts**, and **Carlist**.
