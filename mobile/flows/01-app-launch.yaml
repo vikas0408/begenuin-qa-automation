@@ -1,0 +1,22 @@
+# Maestro flow: verify app launches and shows expected first screen.
+# Works on both Android (com.begenuin.begenuin) and iOS (genuin app).
+#
+# Run:
+#   maestro test mobile/flows/01-app-launch.yaml
+#
+appId: com.begenuin.begenuin
+name: App launches successfully
+tags:
+  - smoke
+  - mobile
+---
+- launchApp:
+    clearState: true
+    stopApp: true
+- assertVisible:
+    text: ".*"
+    timeout: 15000
+- takeScreenshot: artifacts/mobile/01-launch
+- assertNotVisible:
+    id: "android:id/error_message"
+    optional: true

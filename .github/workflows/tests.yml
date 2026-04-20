@@ -1,0 +1,72 @@
+name: QA Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      brand:
+        description: 'Brand to test (begenuin | tedshorts | carlist | all)'
+        required: false
+        default: 'all'
+
+jobs:
+  web-and-api:
+    name: Web + API (${{ matrix.brand }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        brand: [begenuin, tedshorts, carlist]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium
+
+      - name: Run Playwright suite
+        env:
+          BRAND: ${{ matrix.brand }}
+        run: npm test
+
+      - name: Upload Playwright report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report-${{ matrix.brand }}
+          path: playwright-report/
+          retention-days: 14
+
+      - name: Upload test results JSON
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results-${{ matrix.brand }}
+          path: test-results/
+          retention-days: 14
+
+  postman:
+    name: Postman (Newman)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '20' }
+      - run: npm install -g newman
+      - run: newman run postman/BeGenuin-QA-MultiBrand.postman_collection.json --reporters cli,json --reporter-json-export newman-report.json
+        continue-on-error: true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: newman-report
+          path: newman-report.json

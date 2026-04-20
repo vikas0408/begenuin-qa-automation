@@ -1,0 +1,28 @@
+# Maestro flow: open the app, wait for the feed, scroll, capture screenshots.
+#
+# Run: maestro test mobile/flows/02-browse-feed.yaml
+#
+appId: com.begenuin.begenuin
+name: Browse the feed
+tags:
+  - smoke
+  - mobile
+  - feed
+---
+- launchApp:
+    clearState: false
+- waitForAnimationToEnd:
+    timeout: 5000
+- takeScreenshot: artifacts/mobile/02-feed-initial
+# Scroll a few times to verify infinite scroll / list virtualization
+- repeat:
+    times: 3
+    commands:
+      - swipe:
+          direction: UP
+          duration: 600
+      - waitForAnimationToEnd:
+          timeout: 3000
+- takeScreenshot: artifacts/mobile/02-feed-scrolled
+- scroll
+- takeScreenshot: artifacts/mobile/02-feed-back-to-top

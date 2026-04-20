@@ -1,0 +1,38 @@
+{
+  "id": "begenuin",
+  "name": "BeGenuin",
+  "baseUrl": "https://begenuin.com",
+  "features": {
+    "getAppButton": {
+      "enabled": true,
+      "selector": "[data-testid='get-app-btn'], a[href*='play.google.com'], a[href*='apps.apple.com']",
+      "expectedText": ["Get App", "Download App", "Get the app"]
+    },
+    "login": {
+      "enabled": true,
+      "loginButtonSelector": "[data-testid='login-btn'], button:has-text('Login'), a:has-text('Login'), a:has-text('Sign in')",
+      "expectedModalSelector": "[role='dialog'], .login-modal, [data-testid='auth-modal']"
+    },
+    "repostButton": {
+      "enabled": true,
+      "selector": "[data-testid='repost-btn'], button[aria-label*='Repost'], button[aria-label*='Share']",
+      "requiresAuth": true
+    },
+    "becomeACreatorBadge": {
+      "enabled": true,
+      "selector": "[data-testid='become-creator'], a:has-text('Become a Creator'), :text('Become a Creator')",
+      "expectedLocation": "sidebar"
+    }
+  },
+  "api": {
+    "baseUrl": "https://api.begenuin.com",
+    "publicEndpoints": [
+      { "path": "/v1/feed/public", "method": "GET", "expectedStatus": 200 },
+      { "path": "/v1/communities", "method": "GET", "expectedStatus": 200 }
+    ]
+  },
+  "metadata": {
+    "category": "social-video",
+    "expectedTitle": "Genuin"
+  }
+}

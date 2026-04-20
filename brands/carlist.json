@@ -1,0 +1,38 @@
+{
+  "id": "carlist",
+  "name": "Carlist",
+  "baseUrl": "https://www.carlist.my",
+  "features": {
+    "getAppButton": {
+      "enabled": true,
+      "selector": "[data-testid='get-app-btn'], a[href*='play.google.com'], a[href*='apps.apple.com']",
+      "expectedText": ["Get App", "Download", "Mobile App"]
+    },
+    "login": {
+      "enabled": true,
+      "loginButtonSelector": "[data-testid='login-btn'], a:has-text('Login'), a:has-text('Sign in')",
+      "expectedModalSelector": "[role='dialog'], .login-modal, form[action*='login']"
+    },
+    "repostButton": {
+      "enabled": false,
+      "selector": null,
+      "requiresAuth": true,
+      "note": "Carlist is a marketplace; repost not applicable to listings"
+    },
+    "becomeACreatorBadge": {
+      "enabled": false,
+      "selector": null,
+      "note": "Marketplace sellers, not creators; not surfaced as 'Become a Creator'"
+    }
+  },
+  "api": {
+    "baseUrl": "https://api.carlist.my",
+    "publicEndpoints": [
+      { "path": "/v1/listings/featured", "method": "GET", "expectedStatus": 200 }
+    ]
+  },
+  "metadata": {
+    "category": "marketplace-auto",
+    "expectedTitle": "Carlist"
+  }
+}

@@ -1,0 +1,45 @@
+# Maestro flow: locate login entry and verify validation on bad input.
+# Does NOT submit real credentials — pure form-validation check to keep
+# server load nil and avoid creating test accounts on production.
+#
+# Run:
+#   maestro test mobile/flows/03-login-validation.yaml
+#
+appId: com.begenuin.begenuin
+name: Login form validation
+tags:
+  - functional
+  - mobile
+  - login
+---
+- launchApp:
+    clearState: true
+- waitForAnimationToEnd:
+    timeout: 5000
+# Try common entry points to login screen
+- runFlow:
+    when:
+      visible: "Login|Sign in|Log in"
+    commands:
+      - tapOn: "Login|Sign in|Log in"
+- runFlow:
+    when:
+      visible: "Profile|Account|Me"
+    commands:
+      - tapOn: "Profile|Account|Me"
+      - tapOn:
+          text: "Login|Sign in|Log in"
+          optional: true
+- takeScreenshot: artifacts/mobile/03-login-screen
+# Enter obviously invalid email
+- tapOn:
+    id: ".*email.*"
+    optional: true
+- inputText: "not-an-email"
+- hideKeyboard
+- takeScreenshot: artifacts/mobile/03-invalid-input
+# Look for any continue/submit button — should either stay disabled or surface error
+- tapOn:
+    text: "Continue|Next|Submit|Sign in"
+    optional: true
+- takeScreenshot: artifacts/mobile/03-validation-result

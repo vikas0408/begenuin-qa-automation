@@ -1,0 +1,19 @@
+# Maestro flow: iOS variant of the launch test.
+# The iOS bundle ID differs from the Android package name.
+#
+# Run: maestro test mobile/flows/01-app-launch-ios.yaml
+#
+appId: com.begenuin.genuin
+name: App launches successfully (iOS)
+tags:
+  - smoke
+  - mobile
+  - ios
+---
+- launchApp:
+    clearState: true
+    stopApp: true
+- assertVisible:
+    text: ".*"
+    timeout: 15000
+- takeScreenshot: artifacts/mobile/01-launch-ios

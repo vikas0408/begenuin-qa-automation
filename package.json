@@ -1,0 +1,36 @@
+{
+  "name": "begenuin-qa-automation",
+  "version": "1.0.0",
+  "description": "Multi-brand QA automation framework for BeGenuin, TED Shorts, and Carlist using Playwright",
+  "author": {
+    "name": "Vikas Kumar"
+  },
+  "scripts": {
+    "test": "playwright test",
+    "test:web": "playwright test tests/web",
+    "test:api": "playwright test tests/api",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:brand:begenuin": "BRAND=begenuin playwright test tests/web",
+    "test:brand:tedshorts": "BRAND=tedshorts playwright test tests/web",
+    "test:brand:carlist": "BRAND=carlist playwright test tests/web",
+    "test:headed": "playwright test --headed",
+    "test:debug": "playwright test --debug",
+    "report": "playwright show-report",
+    "report:export": "node src/utils/export-results.js",
+    "install:browsers": "playwright install --with-deps chromium",
+    "mobile:android": "maestro test mobile/flows/",
+    "mobile:ios": "maestro test mobile/flows/",
+    "lint": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.48.0",
+    "@types/node": "^22.19.17",
+    "typescript": "^5.5.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "dotenv": "^17.4.2"
+  }
+}
